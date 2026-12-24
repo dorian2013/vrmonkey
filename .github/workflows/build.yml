@@ -1,0 +1,25 @@
+name: Build MonkeyCraft
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rozpakuj projekt
+        run: unzip -o monkeycraft.zip -d projekt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Kompiluj
+        working-directory: projekt
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monkeycraft-jar
+          path: projekt/build/libs/*.jar
